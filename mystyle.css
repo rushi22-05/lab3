@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+    /* Sidebar is 300px, the rest takes the remaining space */
+    grid-template-columns: 300px 1fr; 
+    grid-template-rows: 50px 250px 1fr 50px;
+    grid-template-areas: 
+        "header header"
+        "sidebar gallery"
+        "sidebar content"
+        "footer footer";
+    height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    background-color: #333;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Photo 1: Vertical Sidebar */
+.sidebar {
+    grid-area: sidebar;
+}
+
+.sidebar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the rocket image fills the tall space */
+}
+
+/* Photos 2 & 3: Horizontal Gallery */
+.gallery {
+    grid-area: gallery;
+    display: flex;
+}
+
+.gallery img {
+    width: 50%; /* Splits the top section between galaxy and gal1 */
+    height: 100%;
+    object-fit: cover;
+}
+
+.content {
+    grid-area: content;
+    background-color: #7d7d7d; /* Grey background from your lab image */
+    color: white;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+}
